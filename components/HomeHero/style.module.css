@@ -86,7 +86,7 @@
 .copy h1 > span {
   font-weight: 600;
   color: #55cde1;
-  background: linear-gradient(102deg, #1696ff 0%, #28c4ed 18%, #45d1bd 34%, #8cda87 49%, #e7dc55 63%, #ffab3e 80%, #ff675b 100%);
+  background: var(--brand-spectrum);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -168,7 +168,7 @@
   min-width: clamp(16.1rem, 28.5svh, 32rem);
   padding: .82rem 1.85rem;
   color: #101c2a;
-  background: linear-gradient(108deg, #34aaff 0%, #75d3e3 35%, #f1dd8d 68%, #ffad60 100%);
+  background: var(--brand-action);
   font-weight: 600;
   box-shadow: -4px 7px 24px rgba(43, 163, 238, .15), 5px 5px 20px rgba(255, 173, 96, .06), inset 0 1px 0 rgba(255, 255, 255, .42);
 }
