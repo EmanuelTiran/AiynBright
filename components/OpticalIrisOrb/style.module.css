@@ -1,10 +1,48 @@
 .orb { position: relative; width: 100%; height: 100%; aspect-ratio: 1; isolation: isolate; touch-action: pan-y; }
 .orb canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 650ms ease; pointer-events: none; }
 .orb[data-state="ready"] canvas { opacity: 1; }
-/* Only the loading/WebGL fallback is CSS. The live floor and contact are in WebGL. */
-.fallback { position: absolute; width: min(84%, 64svh); aspect-ratio: 1; top: 38%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: conic-gradient(from 90deg, #c98750, #ad455c, #4b438c, #346997, #4d9f9e, #809751, #cdaf58, #c98750); box-shadow: inset -12px -18px 28px #06101a99, inset 5px 7px 15px #ffffff70, 0 12px 30px #050a12aa; opacity: .65; transition: opacity 500ms; }
-.fallback > div { position: absolute; inset: 34%; background: #03070e; border-radius: 50%; box-shadow: 0 0 12px #071326, inset 2px 4px 6px #ffffff22; }
-.fallback::after { content: ""; position: absolute; top: 15%; left: 18%; width: 20%; height: 9%; border-radius: 50%; transform: rotate(-38deg); background: #ffffff95; filter: blur(3px); }
+/* The bloom copy: dark pixels are cut, bright ones blurred and screened back over the scene. */
+.orb canvas[data-bloom] { inset: 0 auto auto 0; transform: scale(5); transform-origin: 0 0; mix-blend-mode: screen; filter: brightness(.82) contrast(2.1) blur(var(--orb-bloom, 2.4px)); }
+.orb[data-state="ready"] canvas[data-bloom] { opacity: .14; }
+/* Backlight behind the live glass. The scene publishes its projected center and size. */
+.orb::before { content: ""; position: absolute; z-index: -1; left: var(--orb-x, 50%); top: var(--orb-y, 38%); width: calc(var(--orb-size, 64%) * 1.8); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; background: radial-gradient(circle closest-side at 66% 30%, rgba(255, 222, 176, .42), transparent 62%), radial-gradient(circle closest-side at 80% 60%, rgba(255, 146, 58, .20), transparent 50%), radial-gradient(circle closest-side at 26% 54%, rgba(86, 170, 255, .22), transparent 60%), radial-gradient(circle closest-side, rgba(176, 218, 255, .30) 46%, rgba(120, 178, 228, .12) 64%, transparent 100%); filter: blur(16px); opacity: 0; transition: opacity 900ms ease; }
+.orb[data-state="ready"]::before { opacity: 1; }
+/* A soft return from the back face is visible beyond the lit shoulder. */
+.orb::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: calc(var(--orb-x, 50%) + var(--orb-size, 64%) * .056);
+  top: calc(var(--orb-y, 38%) - var(--orb-size, 64%) * .005);
+  width: calc(var(--orb-size, 64%) * 1.045);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle closest-side, transparent 76%, rgba(90, 126, 162, .09) 84%, rgba(155, 179, 210, .31) 91%, rgba(137, 151, 199, .53) 96%, rgba(236, 215, 204, .58) 98%, transparent),
+    radial-gradient(ellipse at 57% 1%, rgba(255, 222, 184, .85), transparent 42%);
+  mask-image: conic-gradient(from -20deg, transparent, #000 9%, #0009 21%, #0006 30%, #0008 38%, transparent 47% 100%);
+  filter: blur(1.4px);
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+.orb[data-state="ready"]::after { opacity: .92; }
+/* The transparent still includes the floor. Its optical center is 38% from the top. */
+.fallback {
+  --diameter: var(--orb-size, min(78cqw, 61.4cqh));
+  position: absolute;
+  left: var(--orb-x, 50%);
+  top: var(--orb-y, calc(50% - var(--diameter) * .277));
+  width: calc(var(--diameter) * 1.58);
+  aspect-ratio: 1;
+  transform: translate(-50%, -38%);
+  background: url("/images/iris-poster.webp") center / contain no-repeat;
+  pointer-events: none;
+  transition: opacity 500ms;
+}
 .orb[data-state="ready"] .fallback { opacity: 0; }
-@media (max-width: 760px) { .orb { height: auto; aspect-ratio: 1; } .fallback { width: 72%; } }
-@media (prefers-reduced-motion: reduce) { .orb canvas, .fallback { transition: none; } }
+@media (max-width: 760px) {
+  .orb { height: auto; aspect-ratio: 1; }
+  .fallback { --diameter: var(--orb-size, 70cqw); top: var(--orb-y, 36.68%); }
+}
+@media (prefers-reduced-motion: reduce) { .orb canvas, .orb::before, .orb::after, .fallback { transition: none; } }

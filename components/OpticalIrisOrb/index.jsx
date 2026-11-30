@@ -47,7 +47,7 @@ export default function OpticalIrisOrb({ focused = false, interactionRef }) {
 
   return (
     <div ref={host} className={styles.orb} data-state={status} aria-hidden="true">
-      <div className={styles.fallback}><div /></div>
+      <div className={styles.fallback} />
     </div>
   );
 }

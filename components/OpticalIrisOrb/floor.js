@@ -53,7 +53,8 @@ export function createOpticalFloor({ compact, height = -1.80, hideDuringReflecti
           reflection += texture2D(tDiffuse, uv + vec2(blur.x, -blur.y), mipBias) * .08;
           reflection += texture2D(tDiffuse, uv + vec2(-blur.x, blur.y), mipBias) * .08;
           float footprint = exp(-floorX * floorX * .20 - vFloor.y * vFloor.y * .008);
-          float fade = exp(-distanceFromOrb * .10) * footprint;
+          float behindOrb = max(vFloor.y, 0.);
+          float fade = exp(-distanceFromOrb * .10 - behindOrb * behindOrb * 1.75) * footprint;
           float grain = fract(sin(dot(floor(vFloor * 650.), vec2(12.9898, 78.233))) * 43758.5453);
           // Compress the rough reflected scene into colored light; guard the
           // transparent edges so tiny alpha values cannot create hot squares.
@@ -80,7 +81,10 @@ export function createOpticalFloor({ compact, height = -1.80, hideDuringReflecti
           float warmColumn = exp(-pow((floorX - .55) * 2.10, 2.))
             * spectralSplit * exp(-distanceFromOrb * .27);
           float whiteColumn = exp(-floorX * floorX * 6.4) * exp(-distanceFromOrb * .90);
-          float verticalVariation = .86 + .14 * sin(vFloor.y * 13. + floorX * 4.);
+          // Polished floor grain resolves at contact and blurs toward the viewer.
+          float brush = fract(sin(dot(floor(vFloor * vec2(35., 180.)), vec2(17.7, 28.1))) * 19837.5);
+          float verticalVariation = .92 + (brush - .5) * .36 * exp(-distanceFromOrb * .70)
+            + .08 * sin(vFloor.y * 13. + floorX * 4.);
           vec3 columnLight = vec3(.04, 1.42, 4.2) * coolColumn
             + vec3(3.8, .27, .015) * warmColumn
             + vec3(.36, .40, .44) * whiteColumn;

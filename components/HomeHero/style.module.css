@@ -260,6 +260,8 @@
 
 @media (min-width: 1101px) and (min-height: 701px) {
   .hero { --copy-offset: 16px; }
+  .visual { left: 42.6%; }
+  .orbStage { top: -7.6svh; bottom: 7.6svh; }
 }
 
 @media (max-width: 1100px) and (min-width: 761px) {
