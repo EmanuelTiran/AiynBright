@@ -43,8 +43,10 @@ a {
     --orange-yellow: #f7aa05;
     --orange-yellow-lite: #f7aa0574;
     /* AyinBright brand spectrum: headline accents and primary actions. */
-    --brand-spectrum: linear-gradient(102deg, #1696ff 0%, #28c4ed 18%, #45d1bd 34%, #8cda87 49%, #e7dc55 63%, #ffab3e 80%, #ff675b 100%);
-    --brand-action: linear-gradient(108deg, #34aaff 0%, #75d3e3 35%, #f1dd8d 68%, #ffad60 100%);
+    /* Follows the iris: blue, cyan, green, yellow, orange, red, magenta. */
+    --brand-spectrum: linear-gradient(100deg, #1f7cff 0%, #1fc2f0 15%, #3fd49a 30%, #c6df45 44%, #ffcf2e 55%, #ff8a1f 68%, #ff3d3d 83%, #d63fd0 100%);
+    /* Lighter steps of the same spectrum, so the dark label stays readable. */
+    --brand-action: linear-gradient(100deg, #3aa0ff 0%, #4fd0ee 18%, #6fdc9c 34%, #f3e05a 50%, #ffab3e 66%, #ff6a5a 83%, #e46ad8 100%);
 }
 
 .scroll-element {
