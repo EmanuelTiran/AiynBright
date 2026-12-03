@@ -2,11 +2,13 @@
 
 import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { useT } from "@/components/Language";
 import styles from "./GuestPreview.module.css";
 
 const GuestAccessContext = createContext(null);
 
 export function GuestAccess({ children }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const dialog = useRef(null);
@@ -57,10 +59,10 @@ export function GuestAccess({ children }) {
         onClick={(event) => { if (event.target === event.currentTarget) setClosing(true); }}
       >
         <div className={styles.dialogContent}>
-          <h2 id={titleId}>Sign in to continue</h2>
-          <p id={descriptionId}>Create or sign in to your AyinBright account to start tests, save results and track your progress.</p>
-          <Link href="/login" className={styles.primary}>Sign In</Link>
-          <button type="button" className={styles.secondary} onClick={() => setClosing(true)}>Continue browsing</button>
+          <h2 id={titleId}>{t("Sign in to continue")}</h2>
+          <p id={descriptionId}>{t("Create or sign in to your AyinBright account to start tests, save results and track your progress.")}</p>
+          <Link href="/login" className={styles.primary}>{t("Sign In")}</Link>
+          <button type="button" className={styles.secondary} onClick={() => setClosing(true)}>{t("Continue browsing")}</button>
         </div>
       </dialog>
     </GuestAccessContext.Provider>

@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useT } from "@/components/Language";
 
 const SECTION_COLORS = {
   story: "bg-yellow-400",
@@ -37,7 +38,7 @@ function Section({ title, children, color }) {
       <button
         type="button"
         onClick={() => setIsOpen((current) => !current)}
-        className={`flex w-full items-center justify-between p-4 text-left text-xl font-bold text-white ${SECTION_COLORS[color]}`}
+        className={`flex w-full items-center justify-between p-4 text-start text-xl font-bold text-white ${SECTION_COLORS[color]}`}
         aria-expanded={isOpen}
         aria-controls={contentId}
       >
@@ -79,6 +80,8 @@ function Section({ title, children, color }) {
 }
 
 export default function AboutPage() {
+  const t = useT();
+
   return (
     <main className="min-h-screen p-8">
       <div className="mx-auto max-w-4xl">
@@ -88,39 +91,39 @@ export default function AboutPage() {
           transition={{ duration: 0.5 }}
           className="mb-8 text-center text-4xl font-bold text-white"
         >
-          Emanuel Tiran and Josh Bloch
+          {t("Emanuel Tiran and Josh Bloch")}
         </motion.h1>
 
-        <Section title="My Story" color="story">
-          <p className="leading-relaxed text-gray-800">{COPY.story}</p>
+        <Section title={t("My Story")} color="story">
+          <p className="leading-relaxed text-gray-800">{t(COPY.story)}</p>
         </Section>
 
-        <Section title="My Mission" color="mission">
-          <p className="leading-relaxed text-gray-800">{COPY.mission}</p>
+        <Section title={t("My Mission")} color="mission">
+          <p className="leading-relaxed text-gray-800">{t(COPY.mission)}</p>
         </Section>
 
-        <Section title="Our Services" color="services">
+        <Section title={t("Our Services")} color="services">
           <p className="mb-4 leading-relaxed text-gray-800">
-            {COPY.services}
+            {t(COPY.services)}
           </p>
 
           <ul className="list-inside list-disc space-y-2 text-gray-800">
-            <li>Diagnosis and treatment of blurred vision</li>
-            <li>Understanding and managing color blindness</li>
-            <li>Techniques for improving visual field</li>
+            <li>{t("Diagnosis and treatment of blurred vision")}</li>
+            <li>{t("Understanding and managing color blindness")}</li>
+            <li>{t("Techniques for improving visual field")}</li>
           </ul>
         </Section>
 
-        <Section title="Join the Journey" color="journey">
+        <Section title={t("Join the Journey")} color="journey">
           <p className="mb-4 leading-relaxed text-gray-800">
-            {COPY.journey}
+            {t(COPY.journey)}
           </p>
 
           <Link
             className="rounded bg-purple-600 px-4 py-2 text-white transition duration-300 hover:bg-purple-700"
             href="mailto:eatiran39@gmail.com?subject=%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C%D7%9E%D7%A1%D7%A2&body=%D7%A9%D7%9C%D7%95%D7%9D%2C%20"
           >
-            Contact Us Now
+            {t("Contact Us Now")}
           </Link>
         </Section>
       </div>

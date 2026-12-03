@@ -36,3 +36,7 @@
 @keyframes entrance { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 400px) { .surface { padding: 20px; } .content { min-height: 0; padding-block: 22px; } .progress { gap: 6px; font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .dialog[open], .content { animation: none; } .root button { transition: none; } }
+
+/* The dialog is always Hebrew (dir="rtl"), so its trigger sits on the right. When the
+   whole site is right-to-left, the mirrored layout puts it on the left instead. */
+:global(html[dir="rtl"]) .root { text-align: left; }

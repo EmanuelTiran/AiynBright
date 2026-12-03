@@ -8,9 +8,11 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { loginAction } from "@/server/BL/actions/login.action";
+import { useT } from "@/components/Language";
 
 export default function Login() {
   const router = useRouter();
+  const t = useT();
 
   const [message, setMessage] = useState("");
   const [isPending, startTransition] =
@@ -48,12 +50,11 @@ export default function Login() {
         <div className="space-y-5 rounded-xl bg-white px-8 py-7 shadow-xl">
           <div className="text-center">
             <h1 className="text-3xl font-bold text-slate-800">
-              Welcome back
+              {t("Welcome back")}
             </h1>
 
             <p className="mt-2 text-sm text-slate-500">
-              Sign in to view your
-              vision-test history.
+              {t("Sign in to view your vision-test history.")}
             </p>
           </div>
 
@@ -62,7 +63,7 @@ export default function Login() {
               className="mb-2 block text-sm font-semibold text-slate-700"
               htmlFor="email"
             >
-              Email address
+              {t("Email address")}
             </label>
 
             <input
@@ -71,6 +72,7 @@ export default function Login() {
               name="email"
               type="email"
               autoComplete="email"
+              dir="ltr"
               maxLength={254}
               required
             />
@@ -81,7 +83,7 @@ export default function Login() {
               className="mb-2 block text-sm font-semibold text-slate-700"
               htmlFor="password"
             >
-              Password
+              {t("Password")}
             </label>
 
             <input
@@ -90,6 +92,7 @@ export default function Login() {
               name="password"
               type="password"
               autoComplete="current-password"
+              dir="ltr"
               maxLength={128}
               required
             />
@@ -100,7 +103,7 @@ export default function Login() {
               className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
               role="alert"
             >
-              {message}
+              {t(message)}
             </p>
           )}
 
@@ -110,17 +113,17 @@ export default function Login() {
             disabled={isPending}
           >
             {isPending
-              ? "Signing in…"
-              : "Sign in"}
+              ? t("Signing in…")
+              : t("Sign in")}
           </button>
 
           <p className="text-center text-sm text-slate-600">
-            No account yet?{" "}
+            {t("No account yet?")}{" "}
             <Link
               className="font-semibold text-amber-600 hover:underline"
               href="/signin"
             >
-              Create an account
+              {t("Create an account")}
             </Link>
           </p>
         </div>

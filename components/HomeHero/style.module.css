@@ -139,8 +139,8 @@
   letter-spacing: .28em;
 }
 
-.focusLabel { right: 1.5%; top: 10.5%; }
-.visual figcaption { right: .5%; top: 57%; }
+.focusLabel { inset-inline-end: 1.5%; top: 10.5%; }
+.visual figcaption { inset-inline-end: .5%; top: 57%; }
 
 .actions {
   grid-column: 1;
@@ -173,7 +173,7 @@
   box-shadow: -4px 7px 24px rgba(43, 163, 238, .15), 5px 5px 20px rgba(255, 173, 96, .06), inset 0 1px 0 rgba(255, 255, 255, .42);
 }
 
-.primary > span { margin-left: auto; font-size: 1.35em; line-height: 1; }
+.primary > span { margin-inline-start: auto; font-size: 1.35em; line-height: 1; }
 
 .secondary {
   min-width: clamp(11rem, 20svh, 22rem);
@@ -209,12 +209,12 @@
   gap: .55rem;
   min-height: 6.7svh;
   padding: .1rem .8rem .1rem;
-  border-right: 1px solid rgba(153, 178, 195, .12);
+  border-inline-end: 1px solid rgba(153, 178, 195, .12);
   color: #b6c1ca;
 }
 
-.benefits a:first-child { padding-left: 0; }
-.benefits a:last-child { border-right: 0; }
+.benefits a:first-child { padding-inline-start: 0; }
+.benefits a:last-child { border-inline-end: 0; }
 .benefits svg { width: clamp(1.55rem, 3.2svh, 3rem); height: clamp(1.55rem, 3.2svh, 3rem); stroke-width: 1.5; }
 .benefits span { max-width: 9rem; font-size: clamp(.69rem, 1.5svh, 1.4rem); line-height: 1.25; }
 .benefits a:hover { color: #e1edf3; }
@@ -232,9 +232,9 @@
   letter-spacing: .32em;
 }
 
-.scrollCue { left: clamp(1.25rem, 2vw, 2rem); display: flex; align-items: center; gap: 2.25rem; }
+.scrollCue { inset-inline-start: clamp(1.25rem, 2vw, 2rem); display: flex; align-items: center; gap: 2.25rem; }
 .scrollCue > span { display: block; width: 1px; height: 2.4rem; background: #a9bbc7; }
-.visionTag { right: clamp(1.25rem, 2.4vw, 2.4rem); display: flex; align-items: end; gap: 1rem; }
+.visionTag { inset-inline-end: clamp(1.25rem, 2.4vw, 2.4rem); display: flex; align-items: end; gap: 1rem; }
 .visionTag > span { display: block; width: 1.3rem; height: 1px; margin-bottom: .45rem; background: #778c9b; }
 
 .hero a:focus-visible { outline: 3px solid #a3e3ff; outline-offset: 5px; }
@@ -335,9 +335,9 @@
   .visual { --mobile-orb-gap: clamp(1.5rem, 3.4svh, 2rem); position: relative; inset: auto; grid-column: 1; grid-row: 3; box-sizing: content-box; width: min(calc(100% + 1rem), 31rem); height: auto; aspect-ratio: 1; padding-top: var(--mobile-orb-gap); justify-self: center; margin: .75rem 0 0; }
   .orbStage { top: var(--mobile-orb-gap); transform: none; }
   .benefits { position: relative; left: auto; bottom: auto; grid-column: 1; grid-row: 4; grid-template-columns: repeat(2, 1fr); width: 100%; margin-top: 1rem; border-top: 1px solid rgba(153, 178, 195, .16); padding-top: 1.2rem; }
-  .benefits a { min-height: 5rem; padding: .65rem 1rem; border-right: 0; border-bottom: 1px solid rgba(153, 178, 195, .12); justify-items: center; text-align: center; }
-  .benefits a:nth-child(odd) { border-right: 1px solid rgba(153, 178, 195, .12); }
-  .benefits a:first-child { padding-left: 1rem; }
+  .benefits a { min-height: 5rem; padding: .65rem 1rem; border-inline-end: 0; border-bottom: 1px solid rgba(153, 178, 195, .12); justify-items: center; text-align: center; }
+  .benefits a:nth-child(odd) { border-inline-end: 1px solid rgba(153, 178, 195, .12); }
+  .benefits a:first-child { padding-inline-start: 1rem; }
   .benefits span { max-width: 9rem; }
   .opticalMarks, .focusLabel, .visual figcaption, .scrollCue, .visionTag { display: none; }
 }
@@ -348,13 +348,59 @@
 
 @media (min-width: 600px) and (max-width: 760px) {
   .benefits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .benefits a { min-height: 6rem; padding-inline: .6rem; border-bottom: 0; border-right: 1px solid rgba(153, 178, 195, .12); }
-  .benefits a:nth-child(odd) { border-right: 1px solid rgba(153, 178, 195, .12); }
-  .benefits a:last-child { border-right: 0; }
-  .benefits a:first-child { padding-left: .6rem; }
+  .benefits a { min-height: 6rem; padding-inline: .6rem; border-bottom: 0; border-inline-end: 1px solid rgba(153, 178, 195, .12); }
+  .benefits a:nth-child(odd) { border-inline-end: 1px solid rgba(153, 178, 195, .12); }
+  .benefits a:last-child { border-inline-end: 0; }
+  .benefits a:first-child { padding-inline-start: .6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero a { transition: none; }
   .primary:hover, .primary:active { transform: none; }
 }
+
+/* ---------- Hebrew (right-to-left): the composition is mirrored ---------- */
+/* Copy moves to the right and the eye to the left. The glows are flipped as images. */
+:global([dir="rtl"]) .hero::before,
+:global([dir="rtl"]) .hero::after,
+:global([dir="rtl"]) .visual::before { transform: scaleX(-1); }
+
+:global([dir="rtl"]) .opticalMarks { transform: translate(-51%, -44%) scaleX(-1); }
+
+@media (min-width: 761px) {
+  :global([dir="rtl"]) .hero {
+    background:
+      radial-gradient(ellipse at 32% 22%, rgba(119, 151, 178, .32), transparent 35%),
+      radial-gradient(ellipse at 18% 42%, rgba(79, 108, 132, .27), transparent 41%),
+      radial-gradient(ellipse at 3% 38%, rgba(188, 126, 70, .13), transparent 26%),
+      linear-gradient(252deg, #060d15 7%, #0a1622 43%, #172735 78%, #101a24 100%);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  :global([dir="rtl"]) .visual { inset: 0 42% 0 2%; }
+}
+
+@media (min-width: 1101px) and (max-height: 700px) {
+  :global([dir="rtl"]) .visual { inset: 0 40% 0 5%; }
+}
+
+@media (min-width: 1101px) and (min-height: 701px) {
+  :global([dir="rtl"]) .hero { --copy-offset: -16px; }
+  :global([dir="rtl"]) .visual { inset: 0 42.6% 0 5%; }
+}
+
+/* Hebrew has no letter-case: drop the Latin-sized tracking that would loosen it. */
+:global(html[lang="he"]) .eyebrow,
+:global(html[lang="he"]) .copy h1,
+:global(html[lang="he"]) .focusLabel,
+:global(html[lang="he"]) .visual figcaption,
+:global(html[lang="he"]) .scrollCue,
+:global(html[lang="he"]) .visionTag { letter-spacing: 0; }
+
+/* The small Latin captions are too tiny to read in Hebrew script, so they are larger. */
+:global(html[lang="he"]) .eyebrow { font-size: clamp(.8rem, 1.5svh, 1.25rem); }
+:global(html[lang="he"]) .focusLabel,
+:global(html[lang="he"]) .visual figcaption { font-size: clamp(.68rem, 1.25svh, 1.2rem); }
+:global(html[lang="he"]) .scrollCue,
+:global(html[lang="he"]) .visionTag { font-size: clamp(.66rem, 1.2svh, 1.1rem); }

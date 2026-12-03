@@ -59,3 +59,18 @@ a {
     opacity: 1;
     transform: translateY(0);
   }
+
+/* Hebrew: Poppins has no Hebrew glyphs, so Heebo follows it (Latin text keeps Poppins). */
+html[lang="he"] body {
+    font-family: var(--font-poppins), var(--font-heebo), sans-serif;
+}
+
+/* Hebrew has no letter-case; wide tracking built for Latin capitals only loosens it. */
+html[lang="he"] [class*="tracking-"] {
+    letter-spacing: normal;
+}
+
+/* MUI buttons name Roboto first; Hebrew glyphs come from Heebo like the rest of the site. */
+html[lang="he"] .MuiButton-root {
+    font-family: var(--font-heebo), "Roboto", "Helvetica", "Arial", sans-serif;
+}

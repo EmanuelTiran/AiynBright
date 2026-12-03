@@ -2,118 +2,88 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { FiArrowRight, FiChevronDown, FiCrosshair, FiList } from "react-icons/fi";
+import { useT } from "./Language";
+import s from "./Profile.module.css";
 
 export default function FieldDetails({ simplifiedUser }) {
+    const t = useT();
     const [showDetails, setShowDetails] = useState(false); // מצב להצגת הפרטים
+    const results = simplifiedUser.fieldWeaknesses;
 
     return (
-        <div className="max-w-4xl mx-auto p-6">
-            <h3 className="text-2xl font-bold mb-6 text-gray-800 border-b pb-2 text-center">Field Weaknesses</h3>
-
-            {simplifiedUser.fieldWeaknesses.length === 0 ? (
-                <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 shadow-sm border border-blue-100">
-                    <div className="flex items-center space-x-4">
-                        <div className="p-3 bg-blue-100 rounded-full">
-                            <svg
-                                className="w-6 h-6 text-blue-500"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                                />
-                            </svg>
-                        </div>
-                        <div>
-                            <p className="text-gray-700 mb-2">No Field Vision Data Available</p>
-                            <a
-                                href="field"
-                                className="inline-flex items-center text-blue-600 hover:text-blue-700 transition-colors"
-                            >
-                                Take Field Vision Test
-                                <svg
-                                    className="w-4 h-4 ml-1"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                >
-                                    <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M9 5l7 7-7 7"
-                                    />
-                                </svg>
-                            </a>
-                        </div>
+        <section className={s.section} aria-labelledby="field-profile-title">
+            <header className={s.sectionHead}>
+                <span className={s.icon} data-tone="field" aria-hidden="true"><FiCrosshair /></span>
+                <div>
+                    <h2 id="field-profile-title" className={s.sectionTitle}>{t("Field Weaknesses")}</h2>
+                    <p className={s.meta}>{t("{count} saved results", { count: results.length })}</p>
+                </div>
+                {results.length > 0 && (
+                    <div className={s.actions}>
+                        <button type="button" className={s.toggle} aria-expanded={showDetails} onClick={() => setShowDetails(!showDetails)}>
+                            <FiList aria-hidden="true" />
+                            {showDetails ? t("Hide Details") : t("Show Details")}
+                            <FiChevronDown aria-hidden="true" />
+                        </button>
                     </div>
+                )}
+            </header>
+
+            {results.length === 0 ? (
+                <div className={s.empty}>
+                    <p>{t("No Field Vision Data Available")}</p>
+                    <a href="field" className={s.cta}>
+                        {t("Take Field Vision Test")}
+                        <FiArrowRight aria-hidden="true" />
+                    </a>
                 </div>
             ) : (
-                <>
-                <div className='flex justify-center'>
-
-                    <button
-                        onClick={() => setShowDetails(!showDetails)}
-                        className="mb-4 px-6 py-2 bg-blue-500 text-white rounded-lg shadow hover:bg-blue-600 transition-colors"
-                    >
-                        {showDetails ? "Hide Details" : "Show Details"}
-                    </button>
-                </div>
-
-                    <AnimatePresence>
-                        {showDetails && (
-                            <motion.div
-                                className="overflow-hidden border rounded-lg bg-white shadow-sm"
-                                initial={{ opacity: 0, height: 0 }}
-                                animate={{ opacity: 1, height: "auto" }}
-                                exit={{ opacity: 0, height: 0 }}
-                                transition={{ duration: 0.3 }}
-                            >
-                                <div className="overflow-y-auto max-h-64 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-blue-400 [&::-webkit-scrollbar-track]:bg-gray-100"> {/* תכונת גלילה לגובה מוגדר */}
-                                    <table className="min-w-full divide-y divide-gray-200">
-                                        <thead className="sticky top-0">
-                                            <tr className="bg-gray-50">
-                                                <th className="px-6 py-3 text-left text-sm font-medium text-gray-600 px-6 py-3 text-sm font-semibold  tracking-wider">Side</th>
-                                                <th className="px-6 py-3 text-left text-sm font-medium text-gray-600 px-6 py-3 text-sm font-semibold  tracking-wider">
-                                                    Distance
-                                                </th>
-                                                <th className="px-6 py-3 text-left text-sm font-medium text-gray-600 px-6 py-3 text-sm font-semibold  tracking-wider">Date</th>
+                <AnimatePresence>
+                    {showDetails && (
+                        <motion.div
+                            className={s.reveal}
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.3 }}
+                        >
+                            <div className={s.tableWrap}>
+                                <table className={s.table}>
+                                    <thead>
+                                        <tr>
+                                            <th>{t("Side")}</th>
+                                            <th>{t("Distance")}</th>
+                                            <th>{t("Date")}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {results.map((weakness, index) => (
+                                            <tr key={index}>
+                                                <td>
+                                                    <Link href={`field/${weakness.side}_${weakness.distance}`}>
+                                                        {t(weakness.side)}
+                                                    </Link>
+                                                </td>
+                                                <td>
+                                                    <Link href={`field/${weakness.side}_${weakness.distance}`}>
+                                                        <span dir="ltr">{weakness.distance}</span>
+                                                    </Link>
+                                                </td>
+                                                <td>
+                                                    <Link href={`field/${weakness.side}_${weakness.distance}`}>
+                                                        {new Date(weakness.date).toLocaleDateString(t.lang === "he" ? t.locale : undefined)}
+                                                    </Link>
+                                                </td>
                                             </tr>
-                                        </thead>
-                                        <tbody>
-                                            {simplifiedUser.fieldWeaknesses.map((weakness, index) => (
-                                                <tr key={index} className="hover:bg-gray-50 cursor-pointer">
-                                                    <td className="px-6 py-4">
-                                                        <Link href={`field/${weakness.side}_${weakness.distance}`}>
-                                                            <span className="text-gray-800">{weakness.side}</span>
-                                                        </Link>
-                                                    </td>
-                                                    <td className="px-6 py-4">
-                                                        <Link href={`field/${weakness.side}_${weakness.distance}`}>
-                                                            <span className="text-gray-800">{weakness.distance}</span>
-                                                        </Link>
-                                                    </td>
-                                                    <td className="px-6 py-4">
-                                                        <Link href={`field/${weakness.side}_${weakness.distance}`}>
-                                                            <span className="text-gray-800">
-                                                                {new Date(weakness.date).toLocaleDateString()}
-                                                            </span>
-                                                        </Link>
-                                                    </td>
-                                                </tr>
-                                            ))}
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-                </>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             )}
-        </div>
+        </section>
     );
 }

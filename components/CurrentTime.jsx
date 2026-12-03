@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useT } from "@/components/Language";
 
 function TimeCard({ children }) {
+  const t = useT();
+
   return (
     <div className="flex items-center justify-center">
       <div className="rounded-lg bg-slate-800 p-4 shadow-lg">
         <div className="text-xl font-semibold text-yellow-400">
-          <span className="ml-2">
-            שעה נוכחית:
+          <span className="me-2">
+            {t("Current time:")}
           </span>
 
           <span className="font-mono">
@@ -21,6 +24,7 @@ function TimeCard({ children }) {
 }
 
 export default function CurrentTime() {
+  const t = useT();
   const [time, setTime] = useState(null);
 
   useEffect(() => {
@@ -45,7 +49,7 @@ export default function CurrentTime() {
 
   return (
     <TimeCard>
-      {time.toLocaleTimeString("he-IL", {
+      {time.toLocaleTimeString(t.locale, {
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",

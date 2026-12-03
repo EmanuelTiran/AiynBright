@@ -19,7 +19,7 @@
 }
 
 .brand { min-width: 0; }
-.brand a { border-radius: 0.5rem; }
+.brand button { border-radius: 0.5rem; }
 
 .navigation { display: none; }
 .navigation.expanded {
@@ -158,8 +158,8 @@
 }
 
 .accountAction {
-    padding-left: 0.65rem;
-    border-left: 1px solid rgba(138, 178, 205, 0.15);
+    padding-inline-start: 0.65rem;
+    border-inline-start: 1px solid rgba(138, 178, 205, 0.15);
 }
 
 .accountAction form { margin: 0; }
@@ -258,8 +258,8 @@
     .utilityLinks { flex-wrap: nowrap; }
 
     .accountAction {
-        padding-left: clamp(0.75rem, 1.55vh, 1.3rem);
-        border-left-color: rgba(151, 184, 204, 0.17);
+        padding-inline-start: clamp(0.75rem, 1.55vh, 1.3rem);
+        border-inline-start-color: rgba(151, 184, 204, 0.17);
     }
 
     .header .accountAction .navLink,
@@ -340,12 +340,12 @@
         overflow: hidden;
     }
 
-    .brand a { gap: 0.55rem; }
-    .brand a > span:first-child,
+    .brand button { gap: 0.55rem; }
+    .brand button > span:first-child,
     .brand img { width: 2.5rem; height: 2.5rem; }
-    .brand a > span:last-child { gap: 0.25rem; }
-    .brand a > span:last-child > span:first-child { font-size: 1.28rem; }
-    .brand a > span:last-child > span:last-child {
+    .brand button > span:last-child { gap: 0.25rem; }
+    .brand button > span:last-child > span:first-child { font-size: 1.28rem; }
+    .brand button > span:last-child > span:last-child {
         font-size: 0.4rem;
         letter-spacing: 0.32em;
     }
@@ -497,10 +497,10 @@
 }
 
 @media (max-width: 25.99rem) {
-    .brand a > span:first-child,
+    .brand button > span:first-child,
     .brand img { width: 2.25rem; height: 2.25rem; }
-    .brand a > span:last-child > span:first-child { font-size: 1.15rem; }
-    .brand a > span:last-child > span:last-child {
+    .brand button > span:last-child > span:first-child { font-size: 1.15rem; }
+    .brand button > span:last-child > span:last-child {
         font-size: 0.36rem;
         letter-spacing: 0.27em;
     }
@@ -514,4 +514,35 @@
     .mobileNav,
     .mobileNavLink,
     .mobileNavLink::after { transition: none; }
+}
+
+/* ---------- Hebrew (right-to-left) ---------- */
+/* The bar's light-to-dark wash runs the other way so it keeps matching the mirrored hero. */
+@media (min-width: 64rem) {
+    :global([dir="rtl"]) .header {
+        background: linear-gradient(258deg, rgba(3, 10, 18, 0.78), rgba(11, 25, 38, 0.66) 48%, rgba(24, 42, 56, 0.52) 78%, rgba(25, 36, 47, 0.5));
+    }
+}
+
+@media (max-width: 63.99rem) {
+    :global([dir="rtl"]) .header {
+        background: linear-gradient(270deg, rgba(3, 10, 18, 0.84), rgba(15, 31, 47, 0.66) 62%, rgba(23, 36, 50, 0.58));
+    }
+
+    :global([dir="rtl"]) .header[data-collapsed] {
+        background: linear-gradient(270deg, #030a12, #0f1f2f 62%, #172432);
+    }
+
+    :global([dir="rtl"]) .navigation.expanded {
+        background: linear-gradient(250deg, rgba(3, 10, 18, 0.98), rgba(15, 31, 47, 0.97));
+    }
+}
+
+/* Hebrew has no letter-case; the wide tracking built for Latin capitals is dropped. */
+:global(html[lang="he"]) .header .navLink,
+:global(html[lang="he"]) .mobileNavLink,
+:global(html[lang="he"]) .mobileAccount a { letter-spacing: 0; }
+
+@media (max-width: 63.99rem) {
+    :global(html[lang="he"]) .brand button > span:last-child > span:last-child { letter-spacing: 0.06em; }
 }

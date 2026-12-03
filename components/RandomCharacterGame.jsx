@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import ScreenCalibration, { useCalibration } from "./ScreenCalibration";
 import Popup from "./Popup";
 import ResultTestBlur from "./ResultTestBlur";
+import { useT, withStrong } from "./Language";
 import { BlurFrame, ResultCard, primaryAction, secondaryAction } from "./Blur/FlowUI";
 import { mmToPx } from "@/lib/calibration.mjs";
 import { answerTrial, createRound, createTrial, freshFlow, restoreFlow, sameResult } from "@/lib/blur-flow.mjs";
@@ -15,12 +16,14 @@ const clientReady = () => true;
 const serverReady = () => false;
 
 export default function RandomCharacterGame({ user }) {
+  const t = useT();
   const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
-  return ready ? <BlurFlow key={user.id} user={user} /> : <BlurFrame><p role="status">Preparing your test…</p></BlurFrame>;
+  return ready ? <BlurFlow key={user.id} user={user} /> : <BlurFrame><p role="status">{t("Preparing your test…")}</p></BlurFrame>;
 }
 
 function BlurFlow({ user }) {
   const router = useRouter();
+  const t = useT();
   const storageKey = `ayinbright.blur-flow.v1:${user.id}`;
   const [flow, setFlow] = useState(() => {
     try {
@@ -126,37 +129,37 @@ function BlurFlow({ user }) {
 
   return (
     <BlurFrame stage={stage}>
-      {storageError && <p role="status" className="mb-4 rounded-xl bg-amber-100 p-4">Browser storage is unavailable. Keep this page open to retain your place.</p>}
+      {storageError && <p role="status" className="mb-4 rounded-xl bg-amber-100 p-4">{t("Browser storage is unavailable. Keep this page open to retain your place.")}</p>}
       <ScreenCalibration>
         <section className="w-full rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <FocusStep heading={heading} step={flow.step} paused={paused} />
           <Popup type="blur" />
           {["instructions", "choose"].includes(flow.step) && (
             <div className="space-y-6">
-              <h1 ref={heading} tabIndex={-1} className="text-3xl font-bold">Which eye would you like to test?</h1>
-              <p className="text-lg text-slate-700">Choose either eye to begin.</p>
-              <div className="grid gap-4 sm:grid-cols-2" role="group" aria-label="Eye to test">
+              <h1 ref={heading} tabIndex={-1} className="text-3xl font-bold">{t("Which eye would you like to test?")}</h1>
+              <p className="text-lg text-slate-700">{t("Choose either eye to begin.")}</p>
+              <div className="grid gap-4 sm:grid-cols-2" role="group" aria-label={t("Eye to test")}>
                 {["right", "left"].map((eye) => (
                   <button type="button" key={eye} aria-pressed={flow.eye === eye} onClick={() => commit({ ...flow, eye })}
-                    className={`min-h-36 rounded-2xl border-2 p-6 text-left ${flow.eye === eye ? "border-amber-700 bg-amber-100" : "border-slate-300 bg-white hover:bg-stone-50"}`}>
-                    <span className="block text-2xl font-semibold capitalize">{eye} eye</span>
-                    <span className="mt-3 block">{flow.eye === eye ? "✓ Selected" : "Select this eye"}</span>
+                    className={`min-h-36 rounded-2xl border-2 p-6 text-start ${flow.eye === eye ? "border-amber-700 bg-amber-100" : "border-slate-300 bg-white hover:bg-stone-50"}`}>
+                    <span className="block text-2xl font-semibold capitalize">{t("{eye} eye", { eye: t(eye) })}</span>
+                    <span className="mt-3 block">{flow.eye === eye ? t("✓ Selected") : t("Select this eye")}</span>
                   </button>
                 ))}
               </div>
-              <p className="rounded-xl bg-stone-50 p-4">Cover your <strong className="font-semibold">{remainingEye} eye</strong>. Keep your {flow.eye} eye open.</p>
+              <p className="rounded-xl bg-stone-50 p-4">{withStrong(t("Cover your <strong>{covered} eye</strong>. Keep your {open} eye open.", { covered: t(remainingEye), open: t(flow.eye) }), "font-semibold")}</p>
               <div className="flex flex-wrap gap-3">
-                <button type="button" className={primaryAction} onClick={() => startEye(flow.eye)}>Start test</button>
+                <button type="button" className={primaryAction} onClick={() => startEye(flow.eye)}>{t("Start test")}</button>
               </div>
             </div>
           )}
           {flow.step === "test" && (paused ? (
             <div className="space-y-6">
-              <h1 ref={heading} tabIndex={-1} className="text-3xl font-bold">Test paused</h1>
-              <p className="text-lg">{storageError ? "Keep this page open to retain your place." : "Your place is kept in this tab."} Cover your {remainingEye} eye when you’re ready to continue.</p>
+              <h1 ref={heading} tabIndex={-1} className="text-3xl font-bold">{t("Test paused")}</h1>
+              <p className="text-lg">{t(storageError ? "Keep this page open to retain your place." : "Your place is kept in this tab.")} {t("Cover your {eye} eye when you’re ready to continue.", { eye: t(remainingEye) })}</p>
               <div className="flex flex-wrap gap-3">
-                <button type="button" className={primaryAction} onClick={() => setPaused(false)}>Resume {flow.eye} eye test</button>
-                <Link href="/blur" className={secondaryAction}>Return to Blur</Link>
+                <button type="button" className={primaryAction} onClick={() => setPaused(false)}>{t("Resume {eye} eye test", { eye: t(flow.eye) })}</button>
+                <Link href="/blur" className={secondaryAction}>{t("Return to Blur")}</Link>
               </div>
             </div>
           ) : (
@@ -167,26 +170,26 @@ function BlurFlow({ user }) {
               saved={flow.saved[flow.eye]} saveError={saveError}
               onRetry={() => saveResult(flow.results[flow.eye])}
               onContinue={() => flow.results[remainingEye] ? commit({ ...flow, step: "summary" }) : startEye(remainingEye)}
-              continueLabel={flow.results[remainingEye] ? "View summary" : `Test ${remainingEye} eye`}
+              continueLabel={flow.results[remainingEye] ? t("View summary") : t("Test {eye} eye", { eye: t(remainingEye) })}
               onFinish={() => commit({ ...flow, step: "summary" })} />
           )}
           {flow.step === "summary" && (
             <div className="space-y-6">
-              <div><p className="mb-2 font-semibold text-slate-700">{completed.length} OF 2 EYES COMPLETED</p><h1 ref={heading} tabIndex={-1} className="text-3xl font-bold">{completed.length === 2 ? "Blur test complete" : "Your Blur result"}</h1></div>
+              <div><p className="mb-2 font-semibold text-slate-700">{t("{count} OF 2 EYES COMPLETED", { count: completed.length })}</p><h1 ref={heading} tabIndex={-1} className="text-3xl font-bold">{completed.length === 2 ? t("Blur test complete") : t("Your Blur result")}</h1></div>
               <div className="grid gap-4 sm:grid-cols-2">
                 {["right", "left"].map((eye) => flow.results[eye] ? <ResultCard key={eye} result={flow.results[eye]} /> : (
-                  <div key={eye} className="rounded-2xl border border-dashed border-slate-300 p-6"><h3 className="text-xl font-semibold capitalize">{eye} eye</h3><p className="mt-3 text-slate-700">Not tested this time</p><button type="button" disabled={!allSaved} className={secondaryAction + " mt-4"} onClick={() => startEye(eye)}>Test {eye} eye</button></div>
+                  <div key={eye} className="rounded-2xl border border-dashed border-slate-300 p-6"><h3 className="text-xl font-semibold capitalize">{t("{eye} eye", { eye: t(eye) })}</h3><p className="mt-3 text-slate-700">{t("Not tested this time")}</p><button type="button" disabled={!allSaved} className={secondaryAction + " mt-4"} onClick={() => startEye(eye)}>{t("Test {eye} eye", { eye: t(eye) })}</button></div>
                 ))}
               </div>
-              {allSaved ? <p role="status">✓ {completed.length === 2 ? "Both results saved successfully." : "Result saved successfully."}</p> : <div role="alert"><p>One result still needs saving.</p><button type="button" className={secondaryAction} onClick={() => commit({ ...flow, step: "result", eye: completed.find((result) => !flow.saved[result.eye]).eye })}>Review unsaved result</button></div>}
-              <p className="leading-relaxed text-slate-700">These are the character sizes recorded at the end of this exercise, not a measure of visual acuity or a medical diagnosis.</p>
+              {allSaved ? <p role="status">✓ {completed.length === 2 ? t("Both results saved successfully.") : t("Result saved successfully.")}</p> : <div role="alert"><p>{t("One result still needs saving.")}</p><button type="button" className={secondaryAction} onClick={() => commit({ ...flow, step: "result", eye: completed.find((result) => !flow.saved[result.eye]).eye })}>{t("Review unsaved result")}</button></div>}
+              <p className="leading-relaxed text-slate-700">{t("These are the character sizes recorded at the end of this exercise, not a measure of visual acuity or a medical diagnosis.")}</p>
               <div className="border-t border-slate-200 pt-6">
-                <h2 className="mb-4 text-xl font-semibold">What would you like to do next?</h2>
+                <h2 className="mb-4 text-xl font-semibold">{t("What would you like to do next?")}</h2>
                 <div className="flex flex-col gap-3">
-                  {completed.filter((result) => flow.saved[result.eye]).map((result) => <Link key={result.eye} href={`/blur/improve/${result.fontSize}_1_${result.eye}`} className={primaryAction}>Start {result.eye} eye training</Link>)}
-                  <Link href="/user" className={secondaryAction}>View my progress and results</Link>
-                  <Link href="/" className={secondaryAction}>Return to main page</Link>
-                  <button type="button" className={secondaryAction} disabled={!allSaved} onClick={() => commit(freshFlow())}>Start a new test</button>
+                  {completed.filter((result) => flow.saved[result.eye]).map((result) => <Link key={result.eye} href={`/blur/improve/${result.fontSize}_1_${result.eye}`} className={primaryAction}>{t("Start {eye} eye training", { eye: t(result.eye) })}</Link>)}
+                  <Link href="/user" className={secondaryAction}>{t("View my progress and results")}</Link>
+                  <Link href="/" className={secondaryAction}>{t("Return to main page")}</Link>
+                  <button type="button" className={secondaryAction} disabled={!allSaved} onClick={() => commit(freshFlow())}>{t("Start a new test")}</button>
                 </div>
               </div>
             </div>
@@ -205,14 +208,15 @@ function FocusStep({ heading, step, paused }) {
 
 function DiagnosisTrial({ flow, heading, onAnswer, onPause }) {
   const calibration = useCalibration();
+  const t = useT();
   const otherEye = flow.eye === "right" ? "left" : "right";
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div><h1 ref={heading} tabIndex={-1} className="text-2xl font-bold capitalize">{flow.eye} eye test</h1><p className="mt-2 text-slate-700">Cover your {otherEye} eye · Stay 1 metre away</p></div>
-        <p role="status" className="rounded-full bg-stone-100 px-4 py-2">Trial {flow.trial.number}</p>
+        <div><h1 ref={heading} tabIndex={-1} className="text-2xl font-bold capitalize">{t("{eye} eye test", { eye: t(flow.eye) })}</h1><p className="mt-2 text-slate-700">{t("Cover your {eye} eye · Stay 1 metre away", { eye: t(otherEye) })}</p></div>
+        <p role="status" className="rounded-full bg-stone-100 px-4 py-2">{t("Trial {number}", { number: flow.trial.number })}</p>
       </div>
-      <p id="blur-answer-prompt" className="text-center text-lg font-semibold">Which character do you see?</p>
+      <p id="blur-answer-prompt" className="text-center text-lg font-semibold">{t("Which character do you see?")}</p>
       <div className="flex min-h-48 items-center justify-center py-6 sm:min-h-56">
         <span aria-hidden="true" className="block text-center leading-none text-black" style={{ fontSize: mmToPx(flow.trial.size, calibration) }}>{flow.trial.character}</span>
       </div>
@@ -220,8 +224,8 @@ function DiagnosisTrial({ flow, heading, onAnswer, onPause }) {
         {flow.trial.buttons.map((character, index) => <button key={index} type="button" className="min-h-20 rounded-2xl border-2 border-slate-300 bg-white px-6 py-3 text-5xl hover:border-amber-700 hover:bg-amber-50 active:bg-amber-100" onClick={() => onAnswer(character)}>{character}</button>)}
       </div>
       <div className="flex flex-wrap justify-center gap-3">
-        <button type="button" className={secondaryAction} onClick={() => onAnswer(null)}>Not sure</button>
-        <button type="button" className={secondaryAction} onClick={onPause}>Pause test</button>
+        <button type="button" className={secondaryAction} onClick={() => onAnswer(null)}>{t("Not sure")}</button>
+        <button type="button" className={secondaryAction} onClick={onPause}>{t("Pause test")}</button>
       </div>
     </div>
   );

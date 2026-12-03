@@ -30,6 +30,11 @@ import {
 const INVALID_LOGIN_MESSAGE =
   "The email address or password is incorrect.";
 
+// Name and code only in development: messages can echo connection strings.
+function describeError(error) {
+  return process.env.NODE_ENV === "production" ? "" : `(${error?.name || "Error"}${error?.code ? ` ${error.code}` : ""})`;
+}
+
 function formDataToObject(formData) {
   return formData instanceof FormData ? Object.fromEntries(formData.entries()) : {};
 }
@@ -70,8 +75,8 @@ export async function loginAction(formData) {
     return {
       success: true,
     };
-  } catch {
-    console.error("Login failed. Check database and JWT_SECRET configuration.");
+  } catch (error) {
+    console.error("Login failed. Check database and JWT_SECRET configuration.", describeError(error));
 
     return {
       success: false,

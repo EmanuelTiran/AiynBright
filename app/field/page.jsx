@@ -1,10 +1,12 @@
 import Field from "@/components/Field";
+import { getT } from "@/lib/i18n/server";
 import GuestProductPreview from "@/components/GuestProductPreview";
 import { getCurrentUserDTO } from "@/server/data/current-user";
 
-export const metadata = {
-  title: "Visual-field screening",
-};
+export async function generateMetadata() {
+  const t = await getT();
+  return { title: t("Visual-field screening") };
+}
 
 export default async function FieldPage() {
   const user = await getCurrentUserDTO();

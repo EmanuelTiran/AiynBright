@@ -8,9 +8,11 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signAction } from "@/server/BL/actions/sighnin.action";
+import { useT } from "@/components/Language";
 
 export default function SignUp() {
   const router = useRouter();
+  const t = useT();
 
   const [message, setMessage] = useState("");
   const [isPending, startTransition] =
@@ -48,12 +50,11 @@ export default function SignUp() {
         <div className="space-y-5 rounded-xl bg-white px-8 py-7 shadow-xl">
           <div className="text-center">
             <h1 className="text-3xl font-bold text-slate-800">
-              Create an account
+              {t("Create an account")}
             </h1>
 
             <p className="mt-2 text-sm text-slate-500">
-              Save and follow your
-              vision-test results securely.
+              {t("Save and follow your vision-test results securely.")}
             </p>
           </div>
 
@@ -62,7 +63,7 @@ export default function SignUp() {
               className="mb-2 block text-sm font-semibold text-slate-700"
               htmlFor="username"
             >
-              Name
+              {t("Name")}
             </label>
 
             <input
@@ -82,7 +83,7 @@ export default function SignUp() {
               className="mb-2 block text-sm font-semibold text-slate-700"
               htmlFor="email"
             >
-              Email address
+              {t("Email address")}
             </label>
 
             <input
@@ -91,6 +92,7 @@ export default function SignUp() {
               name="email"
               type="email"
               autoComplete="email"
+              dir="ltr"
               maxLength={254}
               required
             />
@@ -101,7 +103,7 @@ export default function SignUp() {
               className="mb-2 block text-sm font-semibold text-slate-700"
               htmlFor="password"
             >
-              Password
+              {t("Password")}
             </label>
 
             <input
@@ -110,6 +112,7 @@ export default function SignUp() {
               name="password"
               type="password"
               autoComplete="new-password"
+              dir="ltr"
               minLength={8}
               maxLength={128}
               aria-describedby="password-help"
@@ -120,8 +123,7 @@ export default function SignUp() {
               className="mt-1 text-xs text-slate-500"
               id="password-help"
             >
-              Use at least 8 characters,
-              including a letter and a number.
+              {t("Use at least 8 characters, including a letter and a number.")}
             </p>
           </div>
 
@@ -130,7 +132,7 @@ export default function SignUp() {
               className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
               role="alert"
             >
-              {message}
+              {t(message)}
             </p>
           )}
 
@@ -140,17 +142,17 @@ export default function SignUp() {
             disabled={isPending}
           >
             {isPending
-              ? "Creating account…"
-              : "Create account"}
+              ? t("Creating account…")
+              : t("Create account")}
           </button>
 
           <p className="text-center text-sm text-slate-600">
-            Already registered?{" "}
+            {t("Already registered?")}{" "}
             <Link
               className="font-semibold text-amber-600 hover:underline"
               href="/login"
             >
-              Sign in
+              {t("Sign in")}
             </Link>
           </p>
         </div>

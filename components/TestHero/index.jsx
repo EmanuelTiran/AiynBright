@@ -1,12 +1,16 @@
 import OpticalIrisOrb from "@/components/OpticalIrisOrb";
+import { Lines } from "@/components/Language";
+import { getT } from "@/lib/i18n/server";
 import styles from "./style.module.css";
 
 /**
- * Dark, cinematic hero shared by the vision-test landing pages (Blur, and later
- * Color and Field). It reuses the homepage's live optical eye; each test passes
+ * Dark, cinematic hero shared by the vision-test landing pages (Blur, Color, and
+ * later Field). It reuses the homepage's live optical eye; each test passes
  * its own decorative `motif` drawn around the eye.
  */
-export default function TestHero({ id, eyebrow, title, description, motif }) {
+export default async function TestHero({ id, eyebrow, title, description, motif, colorReveal = false }) {
+  const t = await getT();
+
   return (
     <header className={styles.hero} aria-labelledby={id}>
       <div className={styles.copy}>
@@ -15,9 +19,13 @@ export default function TestHero({ id, eyebrow, title, description, motif }) {
         <p className={styles.description}>{description}</p>
       </div>
       <div className={styles.visual} aria-hidden="true">
-        <div className={styles.orb}><OpticalIrisOrb /></div>
+        <div className={styles.orb}>
+          <OpticalIrisOrb />
+          {/* Color page: the eye starts black and white and its colour spreads from the pupil. */}
+          {colorReveal && <span className={styles.colorVeil} />}
+        </div>
         {motif}
-        <p className={styles.tagline}>Focus<br />Clarity<br />Health<br />Life</p>
+        <p className={styles.tagline}><Lines text={t("Focus|Clarity|Health|Life")} /></p>
       </div>
     </header>
   );

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Button from "@mui/material/Button";
 import Popup from "../Popup";
+import { useT } from "../Language";
 import style from "./style.module.css";
 import ScreenCalibration, { useCalibration } from "../ScreenCalibration";
 import { mmToPx } from "@/lib/calibration.mjs";
@@ -57,6 +58,7 @@ export default function Blur(props) {
 
 function CalibratedBlur({ user, sizeUser }) {
   const calibration = useCalibration();
+  const t = useT();
   const [currentWordIndex, setCurrentWordIndex] =
     useState(0);
 
@@ -203,10 +205,11 @@ function CalibratedBlur({ user, sizeUser }) {
       <Popup type="blur" training />
 
       <p className={style.inContain}>
-        Font size: {fontSize}mm
+        {t("Font size: {size}mm", { size: fontSize })}
       </p>
 
       <p
+        dir="ltr"
         style={{ fontSize: mmToPx(fontSize, calibration) }}
         className={`${style.inContain} transition-all duration-300 ease-in-out`}
       >
@@ -217,7 +220,7 @@ function CalibratedBlur({ user, sizeUser }) {
         htmlFor="font-size"
         className="sr-only"
       >
-        Font size in millimeters
+        {t("Font size in millimeters")}
       </label>
 
       <input
@@ -237,7 +240,7 @@ function CalibratedBlur({ user, sizeUser }) {
           className="flex-1 rounded bg-slate-800 px-4 py-2 font-bold text-yellow-400 hover:bg-slate-700"
           onClick={increaseFontSize}
         >
-          Increase Font Size
+          {t("Increase Font Size")}
         </button>
 
         <Button
@@ -264,7 +267,7 @@ function CalibratedBlur({ user, sizeUser }) {
             setIsLeftEye((current) => !current)
           }
         >
-          Choose an Eye
+          {t("Choose an Eye")}
         </Button>
 
         <button
@@ -272,7 +275,7 @@ function CalibratedBlur({ user, sizeUser }) {
           className="flex-1 rounded bg-slate-800 px-4 py-2 font-bold text-yellow-400 hover:bg-slate-700"
           onClick={decreaseFontSize}
         >
-          Decrease Font Size
+          {t("Decrease Font Size")}
         </button>
       </div>
 
@@ -282,7 +285,7 @@ function CalibratedBlur({ user, sizeUser }) {
           className="flex-1 rounded bg-green-500 px-4 py-2 font-bold text-white hover:bg-green-700"
           onClick={changeWord}
         >
-          Change Word
+          {t("Change Word")}
         </button>
 
         <button
@@ -291,13 +294,13 @@ function CalibratedBlur({ user, sizeUser }) {
           onClick={handleMistake}
           disabled={isSaving}
         >
-          {isSaving ? "Saving…" : "Mistake"}
+          {isSaving ? t("Saving…") : t("Mistake")}
         </button>
       </div>
 
       {saveError && (
         <p role="alert" className="text-red-700">
-          {saveError}
+          {t(saveError)}
         </p>
       )}
     </section>

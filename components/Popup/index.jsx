@@ -2,11 +2,15 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { instructions } from "./instructions";
+import { useT } from "../Language";
 import style from "./style.module.css";
 
 const stages = ["הכנה", "מה עומד לקרות", "איך מבצעים נכון"];
 
 export default function Popup({ type, training = false }) {
+  const t = useT();
+  // The steps quote button names (״Mistake״); show them as the buttons are labelled.
+  const quoted = (text) => text.replace(/״([^״]+)״/g, (match, name) => `״${t(name)}״`);
   const content = instructions[`${type}-${training ? "training" : "test"}`];
   const dialog = useRef(null);
   const trigger = useRef(null);
@@ -72,8 +76,8 @@ export default function Popup({ type, training = false }) {
                 : <span className={type === "color" ? style.colorCue : type === "field" ? style.fieldCue : style.blurCue}>{type === "field" ? "•   A" : "A"}</span>}
             </div>
             <p className={style.counter}>{step + 1} מתוך 3</p>
-            <h3 ref={stepHeading} tabIndex={-1} aria-describedby={`${id}-copy`}>{content.steps[step][0]}</h3>
-            <p id={`${id}-copy`} className={style.copy}>{content.steps[step][1]}</p>
+            <h3 ref={stepHeading} tabIndex={-1} aria-describedby={`${id}-copy`}>{quoted(content.steps[step][0])}</h3>
+            <p id={`${id}-copy`} className={style.copy}>{quoted(content.steps[step][1])}</p>
           </div>
           <footer className={style.footer}>
             <button type="button" className={style.primary} onClick={() => step === 2 ? dismiss() : setStep(step + 1)}>

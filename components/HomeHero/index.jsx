@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { FiEye, FiMonitor, FiShield, FiZap } from "react-icons/fi";
 import OpticalIrisOrb from "@/components/OpticalIrisOrb";
+import { Lines, useT } from "@/components/Language";
 import styles from "./style.module.css";
 
 const benefits = [
@@ -14,6 +15,7 @@ const benefits = [
 ];
 
 export default function HomeHero() {
+  const t = useT();
   const hero = useRef(null);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -22,10 +24,10 @@ export default function HomeHero() {
     <section ref={hero} className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.inner}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>Better vision. A brighter life.</p>
-          <h1 id="hero-title">See More<br />Live <span>Brighter</span></h1>
+          <p className={styles.eyebrow}>{t("Better vision. A brighter life.")}</p>
+          <h1 id="hero-title">{t("See More")}<br />{t("Live")} <span>{t("Brighter")}</span></h1>
           <p className={styles.description}>
-            Quick, accurate and easy-to-use vision tests — powered by modern technology.
+            {t("Quick, accurate and easy-to-use vision tests — powered by modern technology.")}
           </p>
         </div>
 
@@ -40,8 +42,8 @@ export default function HomeHero() {
               <g fill="currentColor"><circle cx="170" cy="67" r="1.5" /><circle cx="60" cy="267" r="1" /><circle cx="486" cy="401" r="1.5" /><circle cx="541" cy="151" r="1.5" /></g>
             </svg>
           </div>
-          <p className={styles.focusLabel}>Focus<br />Clarity<br />Health<br />Life</p>
-          <figcaption>A sharper<br />tomorrow</figcaption>
+          <p className={styles.focusLabel}><Lines text={t("Focus|Clarity|Health|Life")} /></p>
+          <figcaption><Lines text={t("A sharper|tomorrow")} /></figcaption>
         </figure>
 
         <div className={styles.actions}>
@@ -50,23 +52,23 @@ export default function HomeHero() {
               onPointerEnter={(event) => { if (event.pointerType !== "touch") setHovered(true); }}
               onPointerLeave={() => setHovered(false)}
               onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
-              Start Vision Test <span aria-hidden="true">→</span>
+              {t("Start Vision Test")} <span aria-hidden="true">{t("→")}</span>
             </Link>
-            <Link href="/about" className={styles.secondary}>Learn More</Link>
+            <Link href="/about" className={styles.secondary}>{t("Learn More")}</Link>
           </div>
         </div>
 
-        <nav className={styles.benefits} aria-label="AyinBright benefits">
+        <nav className={styles.benefits} aria-label={t("AyinBright benefits")}>
           {benefits.map(({ href, label, Icon }) => (
             <Link href={href} key={label}>
               <Icon aria-hidden="true" focusable="false" />
-              <span>{label}</span>
+              <span>{t(label)}</span>
             </Link>
           ))}
         </nav>
 
-        <p className={styles.scrollCue}><span />Scroll to explore</p>
-        <p className={styles.visionTag}>Vision<br />for a brighter you<span /></p>
+        <p className={styles.scrollCue}><span />{t("Scroll to explore")}</p>
+        <p className={styles.visionTag}><Lines text={t("Vision|for a brighter you")} /><span /></p>
       </div>
     </section>
   );

@@ -5,6 +5,10 @@
   min-width: 0;
   color: #f7fafc;
   text-decoration: none;
+  /* The logo is a button (it switches the site language). */
+  background: transparent;
+  cursor: pointer;
+  text-align: start;
 }
 
 .mark {
@@ -96,3 +100,8 @@
 @media (prefers-reduced-motion: reduce) {
   .mark { filter: none; }
 }
+
+/* Hebrew: the two words are spaced, not joined. The tagline keeps the English size;
+   the Logo component fits its tracking to the wordmark width (this is the first-paint value). */
+:global(html[lang="he"]) .wordmark { gap: 0.28em; letter-spacing: 0; }
+:global(html[lang="he"]) .tagline { letter-spacing: 0.16em; }

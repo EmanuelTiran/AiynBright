@@ -12,8 +12,9 @@ import { GiField } from "react-icons/gi";
 import { FiActivity, FiCrosshair, FiDroplet, FiEye, FiHome } from "react-icons/fi";
 import style from './style.module.css';
 import Logo from '../Logo';
-import { authAction, logoutAction } from '@/server/BL/actions/login.action';
+import { logoutAction } from '@/server/BL/actions/login.action';
 import Link from 'next/link';
+import { useT } from '../Language';
 
 // Desktop icons and labels retain the existing navigation design.
 const mainLinks = [
@@ -29,6 +30,7 @@ function isActive(pathname, href) {
 }
 
 function HeaderLink({ href, text, Icon, color, pathname, onNavigate }) {
+   const t = useT();
    const active = isActive(pathname, href);
 
    return (
@@ -40,14 +42,18 @@ function HeaderLink({ href, text, Icon, color, pathname, onNavigate }) {
          onClick={onNavigate}
       >
          <Icon aria-hidden="true" focusable="false" />
-         <span>{text}</span>
+         <span>{t(text)}</span>
       </Link>
    );
 }
 
-export default function Header() {
-   const [isManager, setIsManager] = useState(false);
-   const [isUser, setIsUser] = useState(false);
+/**
+ * `isUser` / `isManager` come from the server (the root layout reads the session
+ * cookie). Signing in or out changes that cookie, which re-renders the layout, so
+ * the Admin tab always matches the real session.
+ */
+export default function Header({ isUser = false, isManager = false }) {
+   const t = useT();
    const [menuOpen, setMenuOpen] = useState(false);
    const [navCollapsed, setNavCollapsed] = useState(false);
    const menuButton = useRef(null);
@@ -147,20 +153,6 @@ export default function Header() {
       };
    }, [menuOpen]);
 
-   useEffect(() => {
-      async function checkAuth() {
-         try {
-            const authResult = await authAction();
-            if (authResult) {
-               setIsManager(authResult.isManager);
-               setIsUser(authResult.isUser);
-            }
-         } catch (error) {
-            console.log(error);
-         }
-      }
-      checkAuth();
-   }, []);
 
    return (
       <div className={style.headerShell}>
@@ -183,7 +175,7 @@ export default function Header() {
 
             <div className={style.mobileAccount}>
                <Link href={isUser ? '/user' : '/login'} onClick={() => setMenuOpen(false)}>
-                  {isUser ? 'Account' : 'Sign In'}
+                  {isUser ? t('Account') : t('Sign In')}
                </Link>
             </div>
 
@@ -191,7 +183,7 @@ export default function Header() {
                ref={menuButton}
                type="button"
                className={`${style.menuButton} text-orange-200`}
-               aria-label={menuOpen ? 'Close secondary menu' : 'Open secondary menu'}
+               aria-label={menuOpen ? t('Close secondary menu') : t('Open secondary menu')}
                aria-expanded={menuOpen}
                aria-controls="header-navigation"
                onClick={() => setMenuOpen((open) => !open)}
@@ -200,7 +192,7 @@ export default function Header() {
             </button>
 
             <div className={`${style.mobileNavWrap} ${navCollapsed ? style.collapsed : ''}`} inert={navCollapsed ? true : undefined} aria-hidden={navCollapsed ? 'true' : undefined}>
-               <nav aria-label="Main navigation" className={style.mobileNav}>
+               <nav aria-label={t('Main navigation')} className={style.mobileNav}>
                   {mainLinks.map(({ href, mobileText, MobileIcon }) => (
                      <Link
                         key={href}
@@ -210,14 +202,14 @@ export default function Header() {
                         onClick={() => setMenuOpen(false)}
                      >
                         <MobileIcon aria-hidden="true" focusable="false" />
-                        <span>{mobileText}</span>
+                        <span>{t(mobileText)}</span>
                      </Link>
                   ))}
                </nav>
             </div>
 
             <div id="header-navigation" className={`${style.navigation} ${menuOpen ? style.expanded : ''}`}>
-               <nav aria-label="Main navigation" className={style.mainNav}>
+               <nav aria-label={t('Main navigation')} className={style.mainNav}>
                   <ul className={style.mainLinks}>
                      {mainLinks.map((link) => (
                         <li key={link.href}>
@@ -228,7 +220,7 @@ export default function Header() {
                </nav>
 
                <div className={style.utilities} data-header-utilities>
-                  <nav aria-label="Utility navigation">
+                  <nav aria-label={t('Utility navigation')}>
                      <ul className={style.utilityLinks}>
                         <li>
                            <HeaderLink href="/about" text="About" Icon={BiInfoCircle} color="text-purple-500" pathname={pathname} onNavigate={() => setMenuOpen(false)} />
@@ -246,12 +238,11 @@ export default function Header() {
                         <form action={logoutAction}>
                            <button
                               className={`${style.navLink} ${style.logout} text-orange-200`}
-                              title="logout"
+                              title={t('Logout')}
                               type="submit"
-                              onClick={() => setIsUser(false)}
                            >
                               <RiLogoutCircleRLine aria-hidden="true" focusable="false" />
-                              <span>Logout</span>
+                              <span>{t('Logout')}</span>
                            </button>
                         </form>
                      ) : (

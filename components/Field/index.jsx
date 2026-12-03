@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Button from "@mui/material/Button";
+import { FiArrowLeft, FiArrowRight, FiBookmark, FiRefreshCw } from "react-icons/fi";
+import styles from "./style.module.css";
+import flowStyles from "../Blur/flow.module.css";
+import { secondaryAction } from "../Blur/FlowUI";
 import Popup from "../Popup";
+import { useT } from "../Language";
 import ScreenCalibration, { useCalibration } from "../ScreenCalibration";
 import { cmToPx } from "@/lib/calibration.mjs";
 
@@ -69,7 +73,31 @@ function getInitialDistanceIndex(distance) {
 }
 
 export default function Field(props) {
-  return <ScreenCalibration><CalibratedField {...props} /></ScreenCalibration>;
+  return (
+    <main className={`${flowStyles.flow} min-h-[calc(100vh-72px)] bg-stone-50 text-slate-950`}>
+      <FieldHero training={Boolean(props.distanceUser)} />
+      <ScreenCalibration><CalibratedField {...props} /></ScreenCalibration>
+    </main>
+  );
+}
+
+/** The hero band of the landing pages; the test area below it is unchanged. */
+function FieldHero({ training }) {
+  const t = useT();
+
+  return (
+    <header className={styles.hero}>
+      <div className={styles.heroInner}>
+        <p className={styles.eyebrow}>{training ? t("Field training") : t("Visual field")}</p>
+        <h1 className={styles.title}>
+          {t("Eyes on the blue frame.")}<br /><span className={styles.accent}>{t("Spot the character.")}</span>
+        </h1>
+        <p className={styles.description}>
+          {t("Choose a side and keep looking at the blue frame on that side. Move the character with “{left}” and “{right}”, and try to recognise it without looking at it.", { left: t("Left"), right: t("Right") })}
+        </p>
+      </div>
+    </header>
+  );
 }
 
 function CalibratedField({
@@ -77,6 +105,7 @@ function CalibratedField({
   distanceUser,
 }) {
   const calibration = useCalibration();
+  const t = useT();
 
   const [isLeft, setIsLeft] = useState(
     distanceUser?.side === "left",
@@ -230,133 +259,76 @@ function CalibratedField({
         </p>
       </div>
 
-      <div className="mb-4 flex flex-wrap gap-4">
-        <Button
-          variant="contained"
-          sx={{
-            backgroundColor: "#1e293b",
-            "&:hover": {
-              backgroundColor: "#334155",
-            },
-            color: "#bfdbfe",
-            fontWeight: "bold",
-            py: 1,
-            px: 2,
-            clipPath:
-              "polygon(20% 0, 100% 0, 80% 50%, 100% 100%, 20% 100%, 0 50%)",
-            borderRadius: 0,
-            flex: 1,
-          }}
-          onClick={() =>
-            setCurrentDistanceIndex(
-              (index) =>
-                Math.max(0, index - 1),
-            )
-          }
-        >
-          Left
-        </Button>
+      {/* The controls move a physical position, so their left/right order must not mirror. */}
+      <div dir="ltr" className={styles.controls}>
+        <div className={styles.row}>
+          <button
+            type="button"
+            className={styles.move}
+            onClick={() =>
+              setCurrentDistanceIndex(
+                (index) =>
+                  Math.max(0, index - 1),
+              )
+            }
+          >
+            <FiArrowLeft aria-hidden="true" focusable="false" />
+            {t("Left")}
+          </button>
 
-        <Button
-          variant="contained"
-          sx={{
-            backgroundColor: "#1e293b",
-            "&:hover": {
-              backgroundColor: "#334155",
-            },
-            color: "#bfdbfe",
-            fontWeight: "bold",
-            py: 1,
-            px: 2,
-            flex: 1,
-            borderRadius: 0,
-            borderLeft: isLeft
-              ? "8px solid #bfdbfe"
-              : "none",
-            borderRight: !isLeft
-              ? "8px solid #bfdbfe"
-              : "none",
-          }}
-          onClick={() =>
-            setIsLeft(
-              (current) => !current,
-            )
-          }
-        >
-          Choose a Side
-        </Button>
+          <button
+            type="button"
+            className={styles.side}
+            onClick={() =>
+              setIsLeft(
+                (current) => !current,
+              )
+            }
+          >
+            <span aria-hidden="true" className={styles.sideIcon} data-side={isLeft ? "left" : "right"} />
+            {t("Choose a Side")}
+          </button>
 
-        <Button
-          variant="contained"
-          sx={{
-            backgroundColor: "#1e293b",
-            "&:hover": {
-              backgroundColor: "#334155",
-            },
-            color: "#bfdbfe",
-            fontWeight: "bold",
-            py: 1,
-            px: 2,
-            clipPath:
-              "polygon(0 0, 80% 0, 100% 50%, 80% 100%, 0 100%, 20% 50%)",
-            borderRadius: 0,
-            flex: 1,
-          }}
-          onClick={() =>
-            setCurrentDistanceIndex(
-              (index) =>
-                Math.min(
-                  DISTANCES.length - 1,
-                  index + 1,
-                ),
-            )
-          }
-        >
-          Right
-        </Button>
-      </div>
+          <button
+            type="button"
+            className={styles.move}
+            onClick={() =>
+              setCurrentDistanceIndex(
+                (index) =>
+                  Math.min(
+                    DISTANCES.length - 1,
+                    index + 1,
+                  ),
+              )
+            }
+          >
+            {t("Right")}
+            <FiArrowRight aria-hidden="true" focusable="false" />
+          </button>
+        </div>
 
-      <div className="mb-4 flex flex-wrap gap-4">
-        <Button
-          variant="contained"
-          sx={{
-            backgroundColor: "#48bb78",
-            "&:hover": {
-              backgroundColor: "#2f855a",
-            },
-            color: "white",
-            fontWeight: "bold",
-            py: 1,
-            px: 2,
-            borderRadius: "8px",
-            flex: 1,
-          }}
-          onClick={changeCharacter}
-        >
-          Change Character
-        </Button>
+        <div className={styles.row}>
+          <button
+            type="button"
+            className={secondaryAction}
+            onClick={changeCharacter}
+          >
+            <FiRefreshCw aria-hidden="true" focusable="false" />
+            {t("Change Character")}
+          </button>
 
-        <Button
-          variant="contained"
-          sx={{
-            backgroundColor: "#f56565",
-            "&:hover": {
-              backgroundColor: "#c53030",
-            },
-            color: "white",
-            fontWeight: "bold",
-            py: 1,
-            px: 2,
-            borderRadius: "8px",
-            flex: 1,
-          }}
-          onClick={handleMistake}
-          disabled={isSaving}
-        >
-          {isSaving
-            ? "Saving…"
-            : "Mistake"}
-        </Button>
+          <button
+            type="button"
+            className={styles.mistake}
+            onClick={handleMistake}
+            disabled={isSaving}
+          >
+            <FiBookmark aria-hidden="true" focusable="false" />
+            {isSaving
+              ? t("Saving…")
+              : t("Mistake")}
+          </button>
+        </div>
       </div>
 
       {saveError && (
@@ -364,7 +336,7 @@ function CalibratedField({
           role="alert"
           className="text-red-700"
         >
-          {saveError}
+          {t(saveError)}
         </p>
       )}
     </section>
