@@ -1,0 +1,44 @@
+/* About page: each part of the story is a white card that opens in place. */
+.list { display: grid; gap: 1rem; }
+
+.card {
+    overflow: hidden;
+    border: 1px solid #dbe4ec;
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(15, 28, 42, .05), 0 18px 44px -28px rgba(10, 22, 34, .3);
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.1rem clamp(1.1rem, 3vw, 1.6rem);
+    background: transparent;
+    color: #0f1c2a;
+    text-align: start;
+    cursor: pointer;
+}
+.head:hover { background: #f8fafc; }
+.head:focus-visible { outline: 3px solid #0f172a; outline-offset: -3px; }
+
+.title { flex: 1; font-size: 1.25rem; font-weight: 700; }
+
+.chevron { flex: none; width: 1.35rem; height: 1.35rem; color: #52606f; transition: transform 200ms ease; }
+.head[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+.body {
+    display: grid;
+    gap: 1rem;
+    padding: 0 clamp(1.1rem, 3vw, 1.6rem) 1.5rem;
+    color: #1e293b;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+}
+.body ul { display: grid; gap: .4rem; padding-inline-start: 1.25rem; list-style: disc; }
+.body a { justify-self: start; }
+
+@media (prefers-reduced-motion: reduce) {
+    .chevron { transition: none; }
+}

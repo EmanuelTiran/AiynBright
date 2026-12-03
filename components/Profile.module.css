@@ -109,6 +109,11 @@
 .icon[data-tone="color"] { color: #ea580c; background: #fff7ed; border-color: #fed7aa; }
 .icon[data-tone="blur"] { color: #b45309; background: #fffbeb; border-color: #fde68a; }
 .icon[data-tone="field"] { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+/* About page parts keep their original colours. */
+.icon[data-tone="story"] { color: #a16207; background: #fefce8; border-color: #fde047; }
+.icon[data-tone="mission"] { color: #c2410c; background: #fff7ed; border-color: #fdba74; }
+.icon[data-tone="services"] { color: #f8fafc; background: #1f2937; border-color: #1f2937; }
+.icon[data-tone="journey"] { color: #0f766e; background: #f0fdfa; border-color: #5eead4; }
 
 .sectionTitle { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
 .meta { margin-top: .2rem; color: #52606f; font-size: .95rem; }
